@@ -16,5 +16,9 @@ RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git /code/Comf
 WORKDIR /code/ComfyUI
 RUN pip install --no-cache-dir -r requirements.txt
 
+# 模型目录软链到 OSS 挂载点，启动命令就不用带任何 --data-dir / --base-directory
+# 软链不校验目标存在，运行时 /mnt/data 挂载好即可生效
+RUN rm -rf /code/ComfyUI/models && ln -s /mnt/data/models /code/ComfyUI/models
+
 EXPOSE 8000
-CMD ["python", "main.py", "--listen", "0.0.0.0", "--port", "8000", "--data-dir", "/mnt/data"]
+CMD ["python", "main.py", "--listen", "0.0.0.0", "--port", "8000"]
