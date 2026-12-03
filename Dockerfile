@@ -1,6 +1,7 @@
 # ComfyUI 0.42+ —— 支持 Krea2 / MOSS-Image
 # EAS 官方镜像内 ComfyUI 0.16.3 不认识这两种架构，故自建。
-FROM pytorch/pytorch:2.7.1-cuda12.6-cudnn9-runtime
+# 基础镜像走 mirror.gcr.io（Docker Hub 官方缓存），海外构建机可达。
+FROM mirror.gcr.io/pytorch/pytorch:2.7.1-cuda12.6-cudnn9-runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PIP_NO_CACHE_DIR=1 \
